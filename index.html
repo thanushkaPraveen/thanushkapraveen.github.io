@@ -16,8 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<!-- Analytics: paste your GoatCounter line here once you have an account, for example
-<script data-goatcounter="https://YOURNAME.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script> -->
+<script data-goatcounter="https://thanushka.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -143,7 +142,15 @@ nav .wrap{display:flex;align-items:center;gap:12px;height:64px}
 .facts dl{margin:0;display:grid;gap:14px}
 .me{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px;margin-bottom:22px;box-shadow:0 0 0 4px var(--acc)}
 .facts dt{color:var(--mute);font-size:14px}.facts dd{margin:2px 0 0;font-weight:600}
-@media(max-width:820px){.about{grid-template-columns:1fr}}
+.code{margin-top:28px;background:#0a0f12;border:1px solid var(--line);border-radius:16px;overflow:hidden;color:#d6e2e8}
+.code .bar{display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #1f2a31;background:#111a20}
+.code .dots{display:flex;gap:6px;margin-right:8px}.code .dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.code .dots i+i{background:#febc2e}.code .dots i+i+i{background:#28c840}
+.code .bar button{min-height:44px;padding:0 12px;border:0;border-bottom:2px solid transparent;background:none;color:#8ea0aa;font:500 14px ui-monospace,Menlo,monospace;cursor:pointer}
+.code .bar button[aria-selected=true]{color:#fff;border-color:var(--acc)}
+.code pre{margin:0;padding:18px 20px;font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
+.k{color:#ff8f70}.t{color:#5fd3c4}.s{color:#c3e88d}.c{color:#6b7f8a}.n{color:#82aaff}
+.caret{display:inline-block;width:8px;height:1.1em;background:var(--acc);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@media(max-width:820px){.about{grid-template-columns:1fr}}@media(max-width:480px){.code pre{font-size:12px;padding:14px}}
 </style>
 <section id="about" class="band"><div class="wrap about">
 <div>
@@ -151,6 +158,10 @@ nav .wrap{display:flex;align-items:center;gap:12px;height:64px}
 <p>I started out writing Android apps in Colombo, then set up iOS development at my first company when it had none. That habit of saying yes to the hard part has stuck: since then I have built Android system apps that ship inside phone firmware, Bluetooth links between watches and phones, a self-hosted video classroom for 150 students, and the WebSocket layer that lets the SmartHQ app talk to ovens and fridges in real homes.</p>
 <p>From 2021 to 2024 I worked on SmartHQ for Fisher &amp; Paykel and Haier, collaborating every day with teams in New Zealand, the USA and South Korea, mentoring junior engineers and running stand-ups along the way.</p>
 <p>In 2024 I moved to Auckland to do my Master of Software Engineering, which I finished with A-grade results across every course. New Zealand is home now. Today I build iOS and Android apps for a UK vehicle tracking and video telematics platform.</p>
+<div class="code" aria-label="About me written as code">
+<div class="bar" role="tablist"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" role="tab" id="tab-swift" aria-selected="true" data-l="swift">Me.swift</button><button type="button" role="tab" id="tab-kt" aria-selected="false" data-l="kt">Me.kt</button></div>
+<pre id="codebox"></pre>
+</div>
 </div>
 <div class="facts"><img class="me" src="photo.jpg" alt="Thanushka Wickramarachchi" width="640" height="640"><dl>
 <div><dt>Based in</dt><dd>Auckland, New Zealand</dd></div>
@@ -330,6 +341,37 @@ gl.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};gl.setPoint
 gl.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;ay+=dx*.008;ax-=dy*.008;vy=dx*.008;vx=-dy*.008;drag={x:e.clientX,y:e.clientY};if(still)draw()});
 const end=()=>{drag=null;gl.style.cursor='grab'};gl.addEventListener('pointerup',end);gl.addEventListener('pointercancel',end);
 const gro=new ResizeObserver(draw);gro.observe(gl);tick();
+
+const code={
+swift:`<span class="k">struct</span> <span class="t">Thanushka</span>: <span class="t">MobileEngineer</span> {
+    <span class="k">let</span> role = <span class="s">"Senior Mobile Engineer"</span>
+    <span class="k">let</span> home = <span class="s">"Auckland, New Zealand"</span>
+    <span class="k">let</span> platforms = [<span class="s">"iOS"</span>, <span class="s">"Android"</span>, <span class="s">"Flutter"</span>, <span class="s">"React Native"</span>]
+    <span class="k">let</span> teamsWorkedWith = [
+        <span class="s">"NZ"</span>, <span class="s">"USA"</span>, <span class="s">"Korea"</span>,
+        <span class="s">"China"</span>, <span class="s">"Cambodia"</span>, <span class="s">"UK"</span>
+    ]
+    <span class="k">var</span> buildingNow = <span class="s">"Fleet tracking and dashcam apps"</span>
+
+    <span class="k">func</span> <span class="n">nextRole</span>() -> <span class="t">String</span> {
+        <span class="s">"Senior mobile, iOS or Android in NZ"</span> <span class="c">// let's talk</span>
+    }
+}`,
+kt:`<span class="k">data class</span> <span class="t">Thanushka</span>(
+    <span class="k">val</span> role: <span class="t">String</span> = <span class="s">"Senior Mobile Engineer"</span>,
+    <span class="k">val</span> home: <span class="t">String</span> = <span class="s">"Auckland, New Zealand"</span>,
+    <span class="k">val</span> platforms: <span class="t">List</span>&lt;<span class="t">String</span>&gt; = <span class="n">listOf</span>(
+        <span class="s">"iOS"</span>, <span class="s">"Android"</span>, <span class="s">"Flutter"</span>, <span class="s">"React Native"</span>
+    ),
+    <span class="k">val</span> teamsWorkedWith: <span class="t">List</span>&lt;<span class="t">String</span>&gt; = <span class="n">listOf</span>(
+        <span class="s">"NZ"</span>, <span class="s">"USA"</span>, <span class="s">"Korea"</span>, <span class="s">"China"</span>, <span class="s">"Cambodia"</span>, <span class="s">"UK"</span>
+    ),
+    <span class="k">var</span> buildingNow: <span class="t">String</span> = <span class="s">"Fleet tracking and dashcam apps"</span>
+) : <span class="t">MobileEngineer</span> {
+    <span class="k">fun</span> <span class="n">nextRole</span>() = <span class="s">"Senior mobile, iOS or Android in NZ"</span> <span class="c">// let's talk</span>
+}`};
+const box=$('#codebox');const show=l=>{box.innerHTML=code[l]+'<span class="caret"></span>';document.querySelectorAll('.code .bar button').forEach(b=>b.setAttribute('aria-selected',b.dataset.l===l))};
+document.querySelector('.code .bar').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.l)});show('swift');
 
 const C=[['Professional Software Engineering','A+',100],['Research Methods','A',92],['Data Analytics','A',92],['Industry Capstone (MemoParkApp)','A-',85],['Quantum Computing','A-',85],['Blockchain and Digital Identity','A-',85],['Cloud Security','A-',85],['Intelligent Transportation Systems','A-',85]];
 $('#gr').innerHTML=C.map(([n,g,w])=>`<div class="gr"><span>${n}</span><b>${g}</b><i style="--w:${w}%"></i></div>`).join('');
